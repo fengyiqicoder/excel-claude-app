@@ -1,0 +1,421 @@
+/* ===== layer x5k (2026-12-01, owner report): Classic ribbon like Excel for the web (default), coloured icon accents,
+   no ribbon scrollbar: Classic groups collapse into group buttons, Single Line controls move into "…" ===== */
+/* icon accents (own drawings); dark variants below */
+.xkb{stroke:#1F6FC5}.xkg{stroke:#0F7B3F}.xkr{stroke:#C42B1C}.xka{stroke:#C27C0E}.xkw{stroke:#fff;stroke-width:1.7}
+.xfb{fill:#2B7CD3;stroke:none}.xfg{fill:#13A10E;stroke:none}.xfr{fill:#E3120B;stroke:none}.xfa{fill:#E8A33D;stroke:none}.xfc{fill:currentColor;stroke:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xkb{stroke:#62ADF5}:root:not([data-theme="light"]) .xkg{stroke:#4CC685}:root:not([data-theme="light"]) .xkr{stroke:#F1707B}:root:not([data-theme="light"]) .xka{stroke:#F2B84B}
+  :root:not([data-theme="light"]) .xfb{fill:#4FA3F7}:root:not([data-theme="light"]) .xfg{fill:#3FBF6A}:root:not([data-theme="light"]) .xfr{fill:#F1707B}:root:not([data-theme="light"]) .xfa{fill:#F2B84B}}
+:root[data-theme="dark"] .xkb{stroke:#62ADF5}:root[data-theme="dark"] .xkg{stroke:#4CC685}:root[data-theme="dark"] .xkr{stroke:#F1707B}:root[data-theme="dark"] .xka{stroke:#F2B84B}
+:root[data-theme="dark"] .xfb{fill:#4FA3F7}:root[data-theme="dark"] .xfg{fill:#3FBF6A}:root[data-theme="dark"] .xfr{fill:#F1707B}:root[data-theme="dark"] .xfa{fill:#F2B84B}
+#painterB svg rect:first-child{stroke:#C27C0E}#painterB svg rect:last-child{stroke:#C27C0E}
+:root[data-theme="dark"] #painterB svg rect{stroke:#F2B84B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #painterB svg rect{stroke:#F2B84B}}
+
+/* no scrollbar under the ribbon, ever */
+.tools>.ribs{overflow:hidden!important;scrollbar-width:none}
+.tools>.ribs::-webkit-scrollbar{display:none}
+.ribclip{visibility:visible!important}
+.tools{position:relative}
+
+/* ---------- Classic geometry (measured from Excel for the web, 1920 px, 100%) ---------- */
+.tools:not(.simple)>.ribs{margin-left:0}
+.tools:not(.simple) .x5ribs .rpane{padding:0 2px 0 4px}
+.tools:not(.simple) .x5ribs .grp{padding:0 5px}
+.tools:not(.simple) .x5ribs .grp+.grp::before{top:6px;bottom:6px}
+.tools:not(.simple) .x5ribs .gc{align-items:flex-start;height:80px;padding-top:3px;box-sizing:border-box;gap:2px}
+.tools:not(.simple) .x5ribs .gl{line-height:16px;padding-bottom:3px;font-size:11px}
+.tools:not(.simple) .x5ribs .tb.big{height:74px;justify-content:flex-start;padding:5px 3px 0;gap:3px;font-size:12px;line-height:15px;min-width:36px}
+.tools:not(.simple) .x5ribs .tb.big svg{width:26px;height:26px;margin-bottom:2px}
+.tools:not(.simple) .x5ribs .tb.big .lb{white-space:nowrap;max-width:none;min-width:0;line-height:15px}
+.tools:not(.simple) .x5ribs .tb.big.x5two .lb{white-space:normal;overflow-wrap:normal;word-break:keep-all;text-align:center}
+.tools:not(.simple) .x5ribs .tb.big .chv{display:block;line-height:10px;font-size:9px}
+.tools:not(.simple) .x5ribs .tb.big .lb .chv{display:inline;margin-left:2px;line-height:inherit}
+.tools:not(.simple) .x5ribs .x5sp.big{height:74px}
+.tools:not(.simple) .x5ribs .x5sp.big>.tb:first-child{height:54px}
+.tools:not(.simple) .x5ribs .x5sp.big>.tb.dd{height:20px;align-items:flex-start;padding-top:1px}
+.tools:not(.simple) .x5ribs .x5r2{justify-content:flex-start;gap:0;padding-top:10px}
+.tools:not(.simple) .x5ribs .x5r2.r3{padding-top:0}
+.tools:not(.simple) .x5ribs .x5r2 .x5row{height:28px}
+.tools:not(.simple) .x5ribs .x5r2.r3 .x5row{height:26px}
+.tools:not(.simple) .x5ribs .x5col{justify-content:flex-start;gap:0;padding-top:10px}
+.tools:not(.simple) .x5ribs .x5col:has(>:nth-child(3)){padding-top:0}
+.tools:not(.simple) .x5ribs .x5col:has(>:nth-child(3))>*{height:26px}
+.tools:not(.simple) .x5ribs .x5col>*{height:28px}
+.tools:not(.simple) .x5ribs .x5col.x5top{padding-top:1px}
+.tools:not(.simple) .x5ribs .x5col.x5mid{padding-top:38px}
+.tools:not(.simple) .x5ribs .x5r2 .tb:not(.big),.tools:not(.simple) .x5ribs .x5col .tb:not(.big){height:26px}
+.tools:not(.simple) .x5ribs .tb:not(.big){font-size:12.5px}
+.tools:not(.simple) .x5ribs .x5vsep{display:block;width:1px;align-self:stretch;margin:4px 6px 6px;background:var(--line2);flex:none}
+.x5vsep{display:none}
+.x5cap{font-size:12.5px;padding:0 6px 0 2px;white-space:nowrap}
+.tools:not(.simple) .x5ribs #fontSel{width:126px!important}.tools:not(.simple) .x5ribs #sizeSel{width:56px!important}.tools:not(.simple) .x5ribs #nfSel{width:128px!important}
+.tools:not(.simple) .x5ribs .tb.big.x5art{padding-top:4px}
+.tools:not(.simple) .x5ribs .x5art svg.x5artsvg{width:46px;height:64px}
+.tools:not(.simple) .x5ribs .x5art .lb{display:none}
+.tools.simple .x5ribs .x5art svg.x5artsvg{width:16px;height:22px}
+.x5artsvg{fill:none}
+/* Ribbon Display Options chevron sits inside the ribbon card, bottom right, as in Excel for the web */
+body:not(.tabsonly) .tools:not(.simple) #ribOpt,body.peek .tools:not(.simple) #ribOpt{position:absolute;right:12px;bottom:12px;margin:0;z-index:2}
+
+/* ---------- Classic narrow widths: a group that does not fit becomes one group button with a drop-down ---------- */
+.x5gb{display:none!important}
+.x5kc>.gc{display:none!important}
+.x5kc>.x5gb{display:flex!important}
+.x5gh{display:none!important}
+.tools:not(.simple) .x5ribs .x5kc{padding-top:3px}
+.x5gpop{position:fixed;z-index:85;background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:8px;box-shadow:var(--shadow);padding:2px 6px 0;display:flex;flex-direction:column;max-width:calc(100vw - 12px);overflow:auto}
+.x5gpop>.gc{display:flex!important}
+.x5gpop>.gl{font-size:11px;color:var(--muted);text-align:center;line-height:16px;padding-bottom:3px}
+/* ---------- Single Line: controls that do not fit move into the "…" drop-down, in order ---------- */
+.x5ovp{position:fixed;z-index:85;background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:8px;box-shadow:var(--shadow);padding:6px;display:flex;flex-wrap:wrap;align-items:center;gap:2px;max-width:min(520px,calc(100vw - 12px));max-height:70vh;overflow:auto}
+.x5ovp>.x5ovsep{width:1px;align-self:stretch;min-height:22px;background:var(--line2);margin:2px 4px}
+.x5empty{display:none!important}
+#ribMore[aria-expanded="true"]{background:var(--hover)}
+.tools.simple #ribMore{margin-top:7px}
+/* the ▾ of drop-downs and split buttons is drawn as Excel's thin chevron */
+.x5ribs .chv,.x5ribs .tb.dd,.x5gpop .tb.dd{font-size:0!important}
+.x5ribs .chv::before,.x5ribs .tb.dd::before{content:"";display:inline-block;width:5px;height:5px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(45deg);margin:-3px 2px 0;vertical-align:middle;color:var(--fg);opacity:.75}
+.tools:not(.simple) .x5ribs .x5sp:not(.big)>.tb.dd,.tools:not(.simple) .x5ribs .tb.dd{min-width:16px;justify-content:center}
+.tools:not(.simple) .x5ribs .tb.big>.chv{height:10px}
+.tools:not(.simple) .x5ribs .tb.big .lb .chv::before{margin:-6px 0 0 2px}
+.tools:not(.simple) .x5ribs .tb.big{padding-left:2px;padding-right:2px}
+.tools:not(.simple) .x5ribs .tb:not(.big) svg{width:18px;height:18px}
+.tools:not(.simple) .x5ribs [data-st] b,.tools:not(.simple) .x5ribs [data-st] i,.tools:not(.simple) .x5ribs [data-st] u,.tools:not(.simple) .x5ribs [data-st] s{font-size:15px!important}
+.tools:not(.simple) .x5ribs .x5row>.tb:not(.big):not(.dd):not(:has(.lb:not([hidden]))){min-width:26px;justify-content:center}
+/* Excel closes the last group with a separator too */
+.tools:not(.simple) .x5ribs .rpane>.grp:last-child::after{content:"";position:absolute;right:0;top:6px;bottom:6px;width:1px;background:var(--line2)}
+/* fixed card height on every tab (Excel's ribbon card does not change height between tabs) */
+.tools:not(.simple) .x5ribs .rpane>.grp>.gc,.x5gpop>.gc{flex:none;height:81px}
+.tools:not(.simple) .x5ribs .tb.big .lb{font-size:11.5px;letter-spacing:-.1px}
+.tools:not(.simple) .x5ribs .grp[data-g="Clipboard"] .x5col{min-width:72px}
+.tools:not(.simple) .x5ribs .tb.big.x5art{min-width:74px}
+.tools:not(.simple) .x5gal{max-width:600px;gap:6px}.tools:not(.simple) .x5gal .gt{width:72px;height:52px}
+.tools:not(.simple) #x5pvname{width:120px}
+/* a group's drop-down wraps to the window width */
+.x5gpop>.gc{flex-wrap:wrap;height:auto!important;max-width:calc(100vw - 28px);row-gap:4px}
+.x5ovhold{display:none!important}
+.x5ovp>*{order:0!important}
+
+/* ===== round 2: window chrome at the original's positions (bench/excel/tab-Home.jpg, 1920 px, measured) ===== */
+/* title bar 46 px: (app launcher removed) logo at x 61, name at 107, search box 734-1186 x 8-42, settings at 1840 */
+#top{height:46px!important;min-height:46px}
+#top .logo{width:20px!important;height:20px!important;margin-left:49px;border-radius:4px;flex:none}
+#docname{font-size:13.25px!important;font-weight:400!important;margin-left:20px;padding:4px 6px!important}
+#top{position:relative}
+#cmdWrap{position:absolute!important;left:calc(50% - 226px);top:8px;flex:none!important;width:452px;height:34px!important;padding:0 10px 0 45px!important;border-radius:4px}
+#cmdWrap>svg{display:none}
+#cmdIn{text-align:left!important;font-size:13.25px!important}
+#setB{margin-right:46px}#setB svg{width:17px!important;height:17px!important}
+/* tab row 36 px: tabs with 12 px side padding (File 12 / 9), the selected tab underlined across its whole width */
+.rtabs{height:36px!important;gap:7px!important;padding-right:7px!important}
+.rtl{margin-left:-2px}
+.rtab{padding:0 11.15px!important;font-size:13.5px!important}
+.rtl>.rtab:first-child{padding:0 9px 0 12px!important}
+.rtab.on::after{left:0!important;right:0!important;bottom:1px!important;height:2px!important;border-radius:0!important}
+/* right side: Comments · Ask Claude (where Catch up sits; Catch up is removed) · Editing ▾ · Share ▾ */
+#cmtB,#aiB,#modeB,#shareB{height:24px!important;padding:0 10px!important;font-size:11.5px!important;justify-content:flex-start;gap:6px;border-radius:4px}
+#cmtB{order:1;width:96px}#aiB{order:2;width:86px;gap:4px}#modeB{order:3;width:92px}#shareB{order:4;width:85px;height:26px!important}
+#aiB .rbl{font-size:11.5px}
+.rtabs .rb svg:not(.chv){width:17px!important;height:17px!important}
+/* ribbon card 6-1914 */
+.tools{padding-left:6px!important;padding-right:6px!important}
+/* formula bar: boxes 24 px high at y 188; Name Box 8-130 with its ▾ inside; × ✓ fx box 140-226; formula box from 235 */
+.fbar{padding:1px 8px 10px!important;align-items:flex-start!important}
+#namebox{width:122px!important;height:24px!important;padding:0 24px 0 4px!important;font:13px -apple-system,system-ui,sans-serif!important;flex:none}
+.x5nbdd{margin-left:-23px!important;height:22px!important;margin-top:1px;border:0!important;background:transparent!important;width:20px!important;padding:0!important;position:relative;z-index:1}
+.fbar{gap:0!important}
+.fxg{margin-left:7px!important;width:86px!important;height:24px!important;flex:none;padding-left:1px}
+.fxg .fxb{width:26px!important}
+.fbw{margin-left:9px!important;height:24px!important}
+#fbar{height:24px!important;min-height:24px}
+/* round 2: ribbon type and metrics measured on the original (Segoe UI there; the system face here at the size that gives the
+   same text widths): labels 11.5 px, group captions 9.75 px, small buttons 28 px, split arrows 22 px, big-button icons 24 px
+   with the caption 6 px under the icon */
+.tools:not(.simple) .x5ribs .tb:not(.big):not(.dd),.tools:not(.simple) .x5ribs .x5ck,.tools:not(.simple) .x5ribs .x5cap{font-size:11.25px!important}
+.tools:not(.simple) .x5ribs .tb.big .lb,.tools:not(.simple) .x5ribs .tb.big{font-size:11.5px!important;letter-spacing:0!important}
+.tools:not(.simple) .x5ribs .gl,.x5gpop>.gl{font-size:9.75px!important;line-height:14px!important}
+.tools:not(.simple) .x5ribs .tb.big{padding-top:9px!important}
+.tools:not(.simple) .x5ribs .tb.big svg:not(.x5artsvg){width:24px!important;height:24px!important;margin-bottom:5px!important}
+.tools:not(.simple) .x5ribs .x5sp.big>.tb:first-child{height:62px!important}
+.tools:not(.simple) .x5ribs .x5sp.big>.tb.dd{height:14px!important;padding-top:0!important}
+.tools:not(.simple) .x5ribs .x5row>.ib,.tools:not(.simple) .x5ribs .x5row>.tb:not(.big):not(.dd){min-width:28px;width:auto}
+.tools:not(.simple) .x5ribs .x5sp:not(.big)>.tb:first-child{min-width:28px;padding:0 6px!important;justify-content:center}
+.tools:not(.simple) .x5ribs .x5sp:not(.big)>.tb.dd{width:22px;min-width:22px!important;padding:0!important}
+.tools:not(.simple) .x5ribs .x5row{gap:0!important}
+:root:not([data-theme="dark"]) .tools:not(.simple) .x5ribs .grp+.grp::before,:root:not([data-theme="dark"]) .tools:not(.simple) .x5ribs .rpane>.grp:last-child::after,:root:not([data-theme="dark"]) .tools:not(.simple) .x5ribs .x5vsep{background:#cdcdcd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tools:not(.simple) .x5ribs .grp+.grp::before,:root:not([data-theme="light"]) .tools:not(.simple) .x5ribs .rpane>.grp:last-child::after,:root:not([data-theme="light"]) .tools:not(.simple) .x5ribs .x5vsep{background:var(--line2)}}
+.tools:not(.simple) .x5ribs .rpane>.grp{box-sizing:border-box}
+
+/* round 2: Excel's thin, small chevron (about 7 x 4 px of ink) */
+.x5ribs .chv::before,.x5ribs .tb.dd::before{width:4px!important;height:4px!important;border-width:0 1px 1px 0!important;opacity:.85}
+/* combo boxes (font name, size, number format) drawn like Excel's: thin border, light chevron, no native arrow */
+.tools:not(.simple) .x5ribs select#fontSel,.tools:not(.simple) .x5ribs select#sizeSel,.tools:not(.simple) .x5ribs select#nfSel{-webkit-appearance:none;appearance:none;height:25px!important;border:1px solid #d1d1d1;border-radius:4px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23424242' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat right 9px center;padding:0 24px 0 8px!important;font-size:12.5px!important;color:var(--fg)}
+.tools:not(.simple) .x5ribs select#fontSel{border-radius:4px 0 0 4px;border-right-color:#e0e0e0;width:128px!important}
+.tools:not(.simple) .x5ribs select#sizeSel{border-radius:0 4px 4px 0;border-left:0;margin-left:0;width:58px!important}
+:root[data-theme="dark"] .tools:not(.simple) .x5ribs select#fontSel,:root[data-theme="dark"] .tools:not(.simple) .x5ribs select#sizeSel,:root[data-theme="dark"] .tools:not(.simple) .x5ribs select#nfSel{border-color:var(--line2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d0d0d0' stroke-width='1.1'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tools:not(.simple) .x5ribs select#fontSel,:root:not([data-theme="light"]) .tools:not(.simple) .x5ribs select#sizeSel,:root:not([data-theme="light"]) .tools:not(.simple) .x5ribs select#nfSel{border-color:var(--line2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d0d0d0' stroke-width='1.1'/%3E%3C/svg%3E")}}
+/* the selected vertical / horizontal alignment: a grey box with a dark outline */
+.tools:not(.simple) .x5ribs .tb.tg[aria-pressed="true"],.tools:not(.simple) .x5ribs .tb.tg.on{background:#e6e6e6;box-shadow:inset 0 0 0 1px #8a8a8a;border-radius:4px}
+:root[data-theme="dark"] .tools:not(.simple) .x5ribs .tb.tg[aria-pressed="true"],:root[data-theme="dark"] .tools:not(.simple) .x5ribs .tb.tg.on{background:#3a3a3a;box-shadow:inset 0 0 0 1px #9a9a9a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tools:not(.simple) .x5ribs .tb.tg[aria-pressed="true"],:root:not([data-theme="light"]) .tools:not(.simple) .x5ribs .tb.tg.on{background:#3a3a3a;box-shadow:inset 0 0 0 1px #9a9a9a}}
+.xfpk{fill:#F4B8D8;stroke:none}.xkd{stroke:#5a5a5a}
+:root:not([data-theme="dark"]) .tools:not(.simple) .x5ribs .grp+.grp::before,:root:not([data-theme="dark"]) .tools:not(.simple) .x5ribs .rpane>.grp:last-child::after,:root:not([data-theme="dark"]) .tools:not(.simple) .x5ribs .x5vsep{background:#c9c9c9!important}
+#ribOpt{bottom:6px!important}
+.x5nbdd{font-size:0!important}.x5nbdd::before{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.2px 1.2px 0;transform:rotate(45deg);margin-top:-4px}
+/* Phonetic Guide (拼音指南) shows only in Chinese, as in Excel for the web; drawn in the light grey of the original */
+:root:not(.x5zh) .x5zhonly{display:none!important}
+.tools:not(.simple) .x5ribs .x5zhonly svg{opacity:.45}
+/* formula bar: × and ✓ are grey until a cell is being edited; fx carries Excel's small ▾ */
+.fbar:not(:focus-within) #fxEnter,.fbar:not(:focus-within) #fxCancel{color:#8a8a8a!important}
+.fxg .fx::after{content:"";display:inline-block;width:3px;height:3px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 0 3px 5px;opacity:.6;vertical-align:middle}
+.xfl{fill:#BCD7F3;stroke:#2B7CD3}
+:root[data-theme="dark"] .xfl{fill:#24476b;stroke:#62ADF5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xfl{fill:#24476b;stroke:#62ADF5}}
+/* compact flow: the measured layout table places every control, so the flow must never be wider than the original's group */
+.tools:not(.simple) .x5ribs .tb.big{min-width:0!important;padding-left:1px!important;padding-right:1px!important}
+.tools:not(.simple) .x5ribs .rpane>.grp>.gc{gap:0!important}
+.rtabs .rb svg{flex:none!important}.rtabs .rb .rbl{overflow:hidden;white-space:nowrap}
+#docname{margin-left:10px!important}
+/* greyed like the original when the state does not allow the command */
+.x5ribs .tb.x5off,.x5ribs .tb:disabled{opacity:.42;cursor:default}
+/* View > Show check boxes drawn as Excel's (outlined square, dark tick), not the browser's blue ones */
+.tools .x5ribs .x5ck input[type=checkbox]{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin:0;border:1px solid #616161;border-radius:3px;background:var(--panel);display:inline-grid;place-content:center;flex:none}
+.tools .x5ribs .x5ck input[type=checkbox]:checked::before{content:"";width:8px;height:4px;border:solid var(--fg);border-width:0 0 1.4px 1.4px;transform:rotate(-45deg) translate(1px,-1px)}
+/* tab labels keep their width when selected (Excel reserves it): the selected tab is drawn heavier with a stroke, not a wider weight */
+.rtab.on{font-weight:400!important;-webkit-text-stroke:.45px currentColor}
+.fxg{padding-left:6px!important}
+.xkp{stroke:#8764B8}.xfp{fill:#8764B8;stroke:none}.xko{stroke:#CA5010}
+:root[data-theme="dark"] .xkp{stroke:#B696E8}:root[data-theme="dark"] .xfp{fill:#B696E8}:root[data-theme="dark"] .xko{stroke:#F2894B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xkp{stroke:#B696E8}:root:not([data-theme="light"]) .xfp{fill:#B696E8}:root:not([data-theme="light"]) .xko{stroke:#F2894B}}
+/* round 2 details: Draw pens at the original's size; formula-bar ✓ and fx glyphs; PivotTable style gallery pitch */
+.tools:not(.simple) .x5ribs .x5art svg.x5artsvg{width:50px!important;height:70px!important;margin:-4px 0 0!important}
+.fxg .fxb{font-size:15px!important}.fxg .fx{font-size:15px!important}
+.tools:not(.simple) .x5gal .gt{flex:none;width:72px!important}
+.tools:not(.simple) #x5pgal{margin-left:2px}
+/* round 2 details (2) */
+.tools:not(.simple) .x5ribs .grp+.grp::before{top:5px!important;bottom:3px!important}
+.tools:not(.simple) .x5ribs .rpane>.grp:last-child::after{top:5px!important;bottom:3px!important}
+.fxg .fx::after{opacity:.35!important}
+#fxEnter{font-size:0!important}#fxEnter::before{content:"";display:inline-block;width:12px;height:6px;border:solid currentColor;border-width:0 0 1.3px 1.3px;transform:rotate(-45deg);margin-top:-4px}
+#fxCancel{font-size:15px!important}
+#painterB svg{width:13px!important;height:18px!important}
+.tools:not(.simple) .x5ribs .tb.big .lb .chv{margin-left:0!important}
+.tools:not(.simple) .x5ribs .tb.big .lb .chv::before{margin:-6px 0 0 1px!important}
+/* Chinese: Excel's zh tab row (zh-home.jpg): 2-character tabs every 50 px, 批注 62 · (跟进 62, removed: Ask Claude sits there) · 编辑 78 · 共享 80, gaps 8 */
+:root.x5zh .rtab{font-size:13.75px!important}
+:root.x5zh .rtabs{gap:8px!important}
+:root.x5zh #cmtB{width:62px}:root.x5zh #aiB{width:62px;padding:0 6px!important;gap:3px}:root.x5zh #modeB{width:78px}:root.x5zh #shareB{width:80px}
+#ribMore{position:relative;z-index:3}
+:root .tools:not(.simple) .rpane>.grp.x5kc[data-gk][data-g]{width:auto!important}
+.fxg .fx{font-size:13px!important;letter-spacing:-1.5px;padding-left:4px}
+/* compact hit boxes: every control's box is its ink plus a few pixels, so after the measured offsets no two boxes overlap */
+.tools:not(.simple) .x5ribs .x5row>.ib,.tools:not(.simple) .x5ribs .x5row>.tb:not(.big):not(.dd){min-width:0!important;padding:0 4px!important}
+.tools:not(.simple) .x5ribs .x5sp:not(.big)>.tb:first-child{min-width:0!important;padding:0 3px!important}
+.tools:not(.simple) .x5ribs .x5sp:not(.big)>.tb.dd{width:14px!important;min-width:14px!important}
+.tools:not(.simple) .x5ribs .x5col .tb:not(.big){padding:0 3px!important}
+/* group and row boxes never take clicks meant for a control that the measured layout placed over them */
+.tools:not(.simple) .x5ribs .rpane>.grp,.tools:not(.simple) .x5ribs .rpane>.grp>.gc,.tools:not(.simple) .x5ribs .x5row,.tools:not(.simple) .x5ribs .x5r2,.tools:not(.simple) .x5ribs .x5col,.tools:not(.simple) .x5ribs .x5sp{pointer-events:none}
+.tools:not(.simple) .x5ribs .rpane>.grp :is(button,select,input,label,.r2zoom,.x5gal){pointer-events:auto}
+.tools:not(.simple) .x5ribs .rpane>.grp.x5kc{margin-left:14px}
+.x5gpop .gc,.x5gpop .x5sp,.x5gpop .x5row,.x5gpop .x5r2,.x5gpop .x5col{pointer-events:auto}
+.x5gpop :is(button,select,input,label,.r2zoom,.x5gal),.x5ovp :is(button,select,input,label,.r2zoom,.x5gal){pointer-events:auto}
+/* ===== round 3 ===== */
+.x5ribs .chv::before,.x5ribs .tb.dd::before{width:3.6px!important;height:3.6px!important}
+:root.x5zh .rtab.on::after{left:10px!important;right:10px!important}
+:root.x5zh .tools:not(.simple) .x5ribs .tb.big .lb,:root.x5zh .tools:not(.simple) .x5ribs .tb.big{font-size:12.1px!important}
+:root.x5zh .tools:not(.simple) .x5ribs .tb:not(.big):not(.dd){font-size:12.1px!important}
+:root.x5zh #cmdIn{font-size:13.6px!important}
+:root.x5zh #cmtB,:root.x5zh #modeB,:root.x5zh #shareB{font-size:12px!important}
+.tools:not(.simple) .x5ribs .x5zhonly svg{width:14px!important;height:14px!important}
+.fxg .fx{font-size:0!important;letter-spacing:0!important;padding-left:0!important;display:inline-flex;align-items:center;justify-content:center}
+.fxg .fx svg{width:13px;height:15px;flex:none;fill:currentColor}
+
+/* Font row 2 (B I U D ab, Borders, Fill, Font Color, Phonetic): narrow boxes placed on the original's ink positions */
+.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-15"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-16"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-17"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-18"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-19"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-20"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-22"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-24"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-27"]{width:20px!important;min-width:0!important;padding:0!important;justify-content:center}
+.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-21"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-23"],.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-25"]{width:10px!important;min-width:0!important;padding:0!important;justify-content:center}
+:root.x5zh .tools:not(.simple) .x5ribs select#fontSel,:root.x5zh .tools:not(.simple) .x5ribs select#sizeSel,:root.x5zh .tools:not(.simple) .x5ribs select#nfSel{font-size:13.25px!important}
+.tools:not(.simple) .x5ribs .x5zhonly svg{width:16px!important;height:16px!important}
+:root.x5zh #cmtB,:root.x5zh #modeB,:root.x5zh #shareB{font-size:13px!important}
+:root.x5zh #cmdIn{font-size:14px!important}
+#painterB svg{width:12px!important;height:19px!important}
+.tools:not(.simple) .x5ribs .tb.tg[aria-pressed="true"],.tools:not(.simple) .x5ribs .tb.tg.on{min-width:29px!important}
+.fbar:not(:focus-within) #fxEnter,.fbar:not(:focus-within) #fxCancel{color:#c2c2c2!important}
+.fxg .fx{color:#262626!important}.fxg .fx svg{width:11px!important;height:13px!important;margin-left:5px}
+:root[data-theme="dark"] .fxg .fx{color:#e0e0e0!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fxg .fx{color:#e0e0e0!important}:root:not([data-theme="light"]) .fbar:not(:focus-within) #fxEnter,:root:not([data-theme="light"]) .fbar:not(:focus-within) #fxCancel{color:#6a6a6a!important}}
+:root[data-theme="dark"] .fbar:not(:focus-within) #fxEnter,:root[data-theme="dark"] .fbar:not(:focus-within) #fxCancel{color:#6a6a6a!important}
+#painterB{gap:2px!important}#painterB svg{height:20px!important}
+.tools:not(.simple) .rpane[data-tab="home"] .grp[data-g="Alignment"] .x5r2 .tb{width:29px!important;min-width:29px!important;padding:0!important;justify-content:center}
+:root.x5zh .rtabs .rb .rbl{font-size:13px!important}
+:root.x5zh #x5merge .lb{letter-spacing:-.8px}
+.tools:not(.simple) .x5ribs .x5zhonly svg{width:15px!important;height:15px!important}
+#fxEnter::before{width:14px!important;height:7px!important}
+:root.x5zh #cmtB *,:root.x5zh #modeB *,:root.x5zh #shareB *{font-size:13px!important}
+#painterB svg{width:10px!important;height:22px!important}
+.tools:not(.simple) .x5ribs .x5zhonly svg{width:18px!important;height:17px!important}
+.fbar:not(:focus-within) #fxEnter,.fbar:not(:focus-within) #fxCancel{color:#b4b4b4!important}
+#fxEnter::before{border-width:0 0 1.6px 1.6px!important}
+:root.x5zh .tools:not(.simple) .x5ribs .x5vsep{margin-left:15px!important;margin-right:-3px!important}
+:root.x5zh #cmtB *,:root.x5zh #cmtB{font-size:14px!important}
+#painterB svg{width:9px!important;height:24px!important}
+#painterB svg{width:14px!important;height:18px!important}
+:root.x5zh #cmtB{gap:9px!important}
+#painterB svg{width:12px!important;height:18px!important}
+.tools:not(.simple) .rpane[data-tab="home"] [data-k="home-38"] svg{width:15px!important;height:15px!important}
+:root.x5zh #cmtB svg{width:15px!important;height:15px!important}
+#painterB .lb{margin-left:0!important}
+:root.x5zh #cmtB,:root.x5zh #cmtB *{font-size:12px!important}:root.x5zh #cmtB{gap:4px!important;padding:0 10px!important}
+:root.x5zh #modeB *,:root.x5zh #shareB *{font-size:12px!important}
+#painterB svg{width:18px!important;height:18px!important}
+#painterB svg{width:18px!important;height:18px!important;fill:none;stroke:currentColor;stroke-width:1.6}
+:root.x5zh #cmtB{gap:9px!important;padding:0 6px!important}
+.tools:not(.simple) .x5ribs #painterB .lb{font-size:11.25px!important}:root.x5zh .tools:not(.simple) .x5ribs #painterB .lb{font-size:12.1px!important}
+.tools:not(.simple) .rpane[data-tab="home"] .x5vsep{margin-left:15px!important;margin-right:-3px!important}
+.tools:not(.simple) .rpane[data-tab="home"] .x5vsep{align-self:flex-start!important;height:66px!important;margin-top:5px!important;margin-bottom:0!important}
+.fbar:not(:focus-within) #fxEnter,.fbar:not(:focus-within) #fxCancel{color:#c4c4c4!important}
+.fbar:not(:focus-within) #fxEnter{color:#b8b8b8!important}
+:root:not(.x5zh) .tools:not(.simple) .rpane:not([data-tab="home"]) .gl{font-size:9.55px!important}
+/* round 3: other tabs */
+.tools:not(.simple) .rpane[data-tab="share"] [data-x5m="sharelocal"] .chv{display:none!important}
+.tools:not(.simple) .rpane[data-tab="formulas"] .x5vsep{margin-left:2px!important;margin-right:10px!important}
+.tools:not(.simple) .x5ribs select#x5sv{-webkit-appearance:none;appearance:none;height:25px!important;width:126px!important;border:1px solid #d1d1d1;border-radius:4px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23424242' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat right 9px center;padding:0 24px 0 8px!important;font-size:12.5px!important;color:var(--fg)}
+/* Draw: Excel's pens stand on a 76 px pitch */
+.tools:not(.simple) .rpane[data-tab="draw"] .tb.big.x5art{width:76px!important;min-width:76px!important;padding:2px 0 0!important;margin:0!important}
+.tools:not(.simple) .rpane[data-tab="draw"]>.grp:first-child>.gc{padding-left:0!important}
+.tools:not(.simple) .rpane[data-tab="draw"] .tb.big.x5art{padding-top:10px!important}
+.x5ribs .tb.x5off,.x5ribs .tb:disabled{opacity:.34!important}
+.tools:not(.simple) .x5ribs select#x5sv{width:130px!important}
+.tools:not(.simple) .rpane[data-tab="insert"] [aria-label="Link"] svg,.tools:not(.simple) .rpane[data-tab="share"] [aria-label="Copy Link"] svg{width:20px!important;height:20px!important;margin-top:2px}
+.tools:not(.simple) .rpane[data-tab="formulas"] [aria-label="Insert Function"] svg{width:28px!important;height:28px!important;margin-top:-2px}
+.tools:not(.simple) .rpane[data-tab="layout"] [aria-label="Sheet Right-to-Left"] svg{width:28px!important;height:28px!important;margin-top:-2px}
+.tools:not(.simple) .x5ribs .rpane[data-tab="insert"] .tb.big[aria-label="Link"] svg,.tools:not(.simple) .x5ribs .rpane[data-tab="share"] .tb.big[aria-label="Copy Link"] svg{transform:scale(.78)}
+.tools:not(.simple) .x5ribs .rpane[data-tab="formulas"] .tb.big[aria-label="Insert Function"] svg,.tools:not(.simple) .x5ribs .rpane[data-tab="layout"] .tb.big[aria-label="Sheet Right-to-Left"] svg{transform:scale(1.18)}
+.tools:not(.simple) .x5ribs .rpane[data-tab="insert"] .tb.big[aria-label="Link"] svg,.tools:not(.simple) .x5ribs .rpane[data-tab="share"] .tb.big[aria-label="Copy Link"] svg{transform:translateY(3px) scale(.7)}
+.tools:not(.simple) .x5ribs .rpane[data-tab="insert"] .tb.big[aria-label="Link"] svg,.tools:not(.simple) .x5ribs .rpane[data-tab="share"] .tb.big[aria-label="Copy Link"] svg{transform:translateY(-1px) scale(.72)}
+/* greyed controls: icon and caption greyed to the original's values (about #b1b1b1 for both on white) */
+.x5ribs .tb.x5off,.x5ribs .tb:disabled{opacity:1!important}
+.x5ribs .tb.x5off>svg,.x5ribs .tb:disabled>svg{opacity:.46;filter:grayscale(1)}
+.x5ribs .tb.x5off>.lb,.x5ribs .tb:disabled>.lb,.x5ribs .tb.x5off>.chv,.x5ribs .tb:disabled>.chv{opacity:.36}
+.tools:not(.simple) .rpane[data-tab="view"] .tb[aria-label="Options"] svg{transform:scale(.75)}
+/* ribbon style galleries framed like Excel's */
+.tools:not(.simple) .x5ribs .x5gal{border:1px solid #d6d6d6;border-right:0;border-radius:5px 0 0 5px;padding:4px 6px;gap:8px!important;height:60px;box-sizing:border-box;align-items:center}
+.tools:not(.simple) .x5ribs .x5gal .gt{width:70px!important;height:52px!important;border:1px solid #d6d6d6;border-radius:5px;padding:0;display:grid;place-items:center;background:var(--panel)}
+.tools:not(.simple) .x5ribs .x5gal .gt.on{border:2px solid #616161;outline:0}
+.tools:not(.simple) .x5ribs .x5gal .gt .x5gprev{width:60px;height:40px}
+.tools:not(.simple) .x5ribs .x5galmore{height:60px!important;border:1px solid #d6d6d6!important;border-radius:0 5px 5px 0!important;width:26px!important;align-self:center}
+.tools:not(.simple) .x5ribs .x5gal{max-width:none!important;margin-top:7px}.tools:not(.simple) .x5ribs .x5galmore{margin-top:7px}
+.tools:not(.simple) .x5ribs .x5gal{margin-top:11px!important}.tools:not(.simple) .x5ribs .x5galmore{margin-top:11px!important}
+.rtab[data-tab="pivottab"].on::after,.rtab[data-tab="chart"].on::after,.rtab[data-tab="tdesign"].on::after{left:11px!important;right:11px!important}
+.tools:not(.simple) .rpane:is([data-tab="pivottab"],[data-tab="chart"],[data-tab="tdesign"]) .gl{font-size:9.3px!important}
+:root:not(.x5zh) .tools:not(.simple) .rpane:is([data-tab="pivottab"],[data-tab="chart"],[data-tab="tdesign"]) .gl{font-size:9.2px!important}
+/* round 4: captions whose text box is wider than the original's in this face */
+.tools:not(.simple) .x5ribs [data-x5="x:refreshOne"] .lb{letter-spacing:-.55px!important}
+.tools:not(.simple) .x5ribs [data-x5="x:perf"] .lb{letter-spacing:-.45px!important}
+.tools:not(.simple) .x5ribs .tb.big[data-x5="x:refreshOne"] .lb{letter-spacing:-.55px!important}.tools:not(.simple) .x5ribs .tb.big[data-x5="x:perf"] .lb{letter-spacing:-.45px!important}
+/* PivotTable Name box as in Excel for the web: caption at the second row, box under it */
+.tools:not(.simple) .rpane[data-tab="pivottab"] .x5lab.col{margin-top:18px;gap:8px}
+.tools:not(.simple) .rpane[data-tab="pivottab"] .x5lab.col span{font-size:12px}
+.tools:not(.simple) .rpane[data-tab="pivottab"] #x5pvname{width:122px;height:23px;font-size:14px;padding:0 12px;border-radius:4px}
+.tools:not(.simple) .rpane[data-tab="pivottab"] #x5pvfl{width:36px!important;min-width:36px!important}
+.tools:not(.simple) .rpane[data-tab="pivottab"] #x5pvpm{width:46px!important;min-width:46px!important}
+.tools:not(.simple) .rpane[data-tab="pivottab"] :is(#x5pvfl,#x5pvpm){height:72px!important;margin-top:7px!important}
+.tools:not(.simple) .rpane[data-tab="pivottab"] .x5lab.col span{font-size:11.2px!important;margin-top:4px}
+.tools:not(.simple) .rpane[data-tab="pivottab"] .grp[data-g="PivotTable Style Options"] .gl{letter-spacing:-.2px}
+/* pressed big toggles as Excel draws them: light grey fill, grey outline, normal text colour */
+.tools:not(.simple) .x5ribs .tb.big.tg.on,.tools:not(.simple) .x5ribs .tb.big.tg[aria-pressed="true"]{color:var(--fg)!important;background:#efefef!important;box-shadow:inset 0 0 0 1px #8a8a8a!important;border-radius:6px!important}
+:root[data-theme="dark"] .tools:not(.simple) .x5ribs .tb.big.tg.on,:root[data-theme="dark"] .tools:not(.simple) .x5ribs .tb.big.tg[aria-pressed="true"]{background:#3a3a3a!important;box-shadow:inset 0 0 0 1px #9a9a9a!important}
+:root.x5zh .tools:not(.simple) .x5ribs .tb.big[data-x5m="fat"] .lb{letter-spacing:-.6px!important}
+.fxg .fx::after{opacity:.22!important}
+/* ===== round 4: Classic at narrow widths (bench/office-narrow/excel, by eye) ===== */
+/* 1) small buttons lose their captions; Styles and Cells become three small labelled rows */
+.tools.x5n1:not(.simple) .x5ribs .x5col .tb:not(.big)>.lb,.tools.x5n1:not(.simple) .x5ribs #painterB .lb,.tools.x5n1:not(.simple) .x5ribs .x5col .x5sp .tb>.lb{display:none!important}
+.tools.x5n1:not(.simple) .x5ribs .x5col .tb:not(.big){min-width:28px!important;justify-content:center}
+.tools.x5n1:not(.simple) .x5ribs .grp:is([data-g="Styles"],[data-g="Cells"])>.gc{flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:flex-start!important;gap:0!important;padding-top:2px!important}
+.tools.x5n1:not(.simple) .x5ribs .grp:is([data-g="Styles"],[data-g="Cells"]) :is(.tb.big:not(.x5gb),.x5sp.big){flex-direction:row!important;height:24px!important;min-height:0!important;width:auto!important;min-width:0!important;padding:0 4px!important;margin:0!important;gap:4px!important;align-items:center!important;justify-content:flex-start!important}
+.tools.x5n1:not(.simple) .x5ribs .grp:is([data-g="Styles"],[data-g="Cells"]) .x5sp.big{padding:0!important}
+.tools.x5n1:not(.simple) .x5ribs .grp:is([data-g="Styles"],[data-g="Cells"]) .x5sp.big>.tb{height:24px!important;margin:0!important;padding:0 4px!important;flex-direction:row!important;gap:4px!important;align-items:center!important}
+.tools.x5n1:not(.simple) .x5ribs .grp:is([data-g="Styles"],[data-g="Cells"]) .tb.big:not(.x5gb) svg{width:16px!important;height:16px!important;margin:0!important;flex:none}
+.tools.x5n1:not(.simple) .x5ribs .grp:is([data-g="Styles"],[data-g="Cells"]) .tb.big:not(.x5gb)>.lb{font-size:12px!important;white-space:nowrap!important;width:auto!important;line-height:1!important;margin:0!important;text-align:left!important}
+.tools.x5n1:not(.simple) .x5ribs .grp:is([data-g="Styles"],[data-g="Cells"]) .tb.big:not(.x5gb)>.lb br{display:none}
+.tools.x5n1:not(.simple) .x5ribs .grp:is([data-g="Styles"],[data-g="Cells"]) .tb.big:not(.x5gb)>.chv{position:static!important;margin:0!important}
+/* 2) Editing: Sort & Filter and Find & Select become small icons, four icons in two by two */
+.tools.x5n2:not(.simple) .x5ribs .grp[data-g="Editing"]>.gc{flex-direction:column!important;flex-wrap:wrap!important;height:56px!important;align-content:flex-start!important;align-items:flex-start!important;gap:0 4px!important;padding-top:2px!important}
+.tools.x5n2:not(.simple) .x5ribs .grp[data-g="Editing"] .tb.big:not(.x5gb){flex-direction:row!important;height:26px!important;min-height:0!important;width:auto!important;min-width:0!important;padding:0 3px!important;margin:0!important;gap:2px!important;align-items:center!important}
+.tools.x5n2:not(.simple) .x5ribs .grp[data-g="Editing"] .tb.big:not(.x5gb)>.lb{display:none!important}
+.tools.x5n2:not(.simple) .x5ribs .grp[data-g="Editing"] .tb.big:not(.x5gb) svg{width:16px!important;height:16px!important;margin:0!important}
+.tools.x5n2:not(.simple) .x5ribs .grp[data-g="Editing"] .tb.big:not(.x5gb)>.chv{position:static!important;margin:0!important}
+/* 3b) Styles: icon only with chevrons */
+.tools.x5n3:not(.simple) .x5ribs .grp[data-g="Styles"] .tb.big:not(.x5gb)>.lb{display:none!important}
+/* a collapsed group: one big group button (icon, group name, chevron) and no group caption under it */
+.tools:not(.simple) .x5ribs .grp.x5kc>.gl{visibility:hidden}
+.tools:not(.simple) .x5ribs .x5gb{flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;height:74px!important;min-width:44px!important;padding:4px 6px 0!important;gap:3px!important}
+.tools:not(.simple) .x5ribs .x5gb svg{width:24px!important;height:24px!important;margin:2px 0 0!important}
+.tools:not(.simple) .x5ribs .x5gb>.lb{font-size:12px!important;white-space:nowrap!important;line-height:1.2!important}
+.tools:not(.simple) .x5ribs .x5gb>.chv{position:static!important;margin:0!important;font-size:9px}
+/* 3) Font re-flows to three rows; the number format box gets narrower */
+.tools.x5n3:not(.simple) .x5ribs .grp[data-g="Font"] .x5r2{padding-top:1px!important}
+.tools.x5n3:not(.simple) .x5ribs .grp[data-g="Font"] .x5r2>.x5row{height:26px!important}
+.tools.x5n3:not(.simple) .x5ribs .grp[data-g="Font"] .x5r2>.x5row:last-child{flex-wrap:wrap!important;max-width:170px;height:52px!important;align-content:flex-start}
+.tools.x5n3:not(.simple) .x5ribs .grp[data-g="Font"] .x5r2>.x5row:last-child>*{height:26px}
+.tools.x5n3:not(.simple) .x5ribs #fontSel{width:100px!important}.tools.x5n3:not(.simple) .x5ribs #nfSel{width:96px!important}
+/* 5) very small windows: group buttons drop their captions */
+.tools.x5n4:not(.simple) .x5ribs .x5gb>.lb{display:none!important}
+.tools.x5n4:not(.simple) .x5ribs .grp>.gl{display:none}
+/* a collapsed group opens as a vertical labelled menu (as 数字 at 920 in the original) */
+.x5gpop.x5vmenu{padding:6px 4px}
+.x5gpop.x5vmenu>.gc{flex-direction:column!important;align-items:stretch!important;height:auto!important;gap:2px!important;padding:0!important;max-width:280px;flex-wrap:nowrap!important}
+.x5gpop.x5vmenu :is(.x5r2,.x5row,.x5col){display:flex!important;flex-direction:column!important;align-items:stretch!important;height:auto!important;padding:0!important;gap:2px!important}
+.x5gpop.x5vmenu .x5r2.r3>.x5row{flex-direction:row!important}
+.x5gpop.x5vmenu :is(button,select,label){position:static!important;left:auto!important;top:auto!important;margin:0!important}
+.x5gpop.x5vmenu .tb{flex-direction:row!important;justify-content:flex-start!important;height:28px!important;width:auto!important;min-width:0!important;padding:0 8px!important;gap:8px;font-size:12.5px!important}
+.x5gpop.x5vmenu .tb.big svg{width:18px!important;height:18px!important;margin:0!important}
+.x5gpop.x5vmenu .tb .lb{display:inline!important;width:auto!important;white-space:nowrap!important;font-size:12.5px!important}
+.x5gpop.x5vmenu .tb .lb br{display:none}
+.x5gpop.x5vmenu .tb:not(:has(>.lb))::after{content:attr(aria-label);white-space:nowrap}
+.x5gpop.x5vmenu .tb.dd::after{content:none!important}
+.x5gpop.x5vmenu .x5sp{display:flex!important;flex-direction:row!important;align-items:center}
+.x5gpop.x5vmenu .x5sp>.tb:first-child{flex:1}
+.x5gpop.x5vmenu .x5vsep{display:none!important}
+.x5gpop.x5vmenu select{width:100%!important}
+.x5gpop.x5vmenu>.gl{display:none}
+/* tabs that do not fit, and the chevron after the last visible tab */
+.rtab.x5tabhid{display:none!important}
+.rtab.x5tabmore{padding:0 10px!important}.rtab.x5tabmore .x5chv{display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(45deg);margin-top:-4px}
+/* title-bar / tab-row buttons shrink to icons in narrow windows */
+/* the buttons size to their text (zh captions were clipped: "Claud", "编辑", "共享") */
+:root #cmtB,:root #aiB,:root #modeB,:root #shareB{width:auto!important;flex:none!important;overflow:visible}
+:root.x5zh #cmtB{min-width:62px}:root.x5zh #aiB{min-width:62px}:root.x5zh #modeB{min-width:78px}:root.x5zh #shareB{min-width:80px}
+:root:not(.x5zh) #cmtB{min-width:96px}:root:not(.x5zh) #aiB{min-width:86px}:root:not(.x5zh) #modeB{min-width:92px}:root:not(.x5zh) #shareB{min-width:85px}
+@media (max-width:1100px){:root #cmtB,:root #aiB,:root #modeB,:root #shareB{min-width:0!important;padding:0 7px!important}}
+@media (max-width:760px){:root #cmtB{display:inline-flex!important}}
+@media (max-width:980px){.rtabs .rb .rbl{display:none!important}#cmtB,#aiB,#modeB,#shareB{padding:0 7px!important}}
+/* vertical menu: every item keeps its caption, also where the narrow ribbon dropped it */
+.tools .x5ribs .x5gpop.x5vmenu.x5vmenu.x5vmenu.x5vmenu .tb>.lb{display:inline!important;font-size:12.5px!important}
+.tools .x5ribs .x5gpop.x5vmenu.x5vmenu.x5vmenu.x5vmenu .tb>.lbs{display:none!important}
+.x5gpop.x5vmenu .ib{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:8px;height:28px!important;width:auto!important;padding:0 8px!important}
+.x5gpop.x5vmenu .ib:not([aria-label])::after{content:attr(title);font-size:12.5px;white-space:nowrap}
+.x5gpop.x5vmenu .ib[aria-label]::after{content:attr(aria-label);font-size:12.5px;white-space:nowrap}
+.x5gpop.x5vmenu .ib>*{min-width:16px;text-align:center}
+.x5gpop.x5vmenu .x5sp,.x5gpop.x5vmenu .x5sp.big{height:28px!important;min-height:0!important;margin:0!important;padding:0!important}
+.x5gpop.x5vmenu .x5sp>.tb{height:28px!important;margin:0!important}
+.x5gpop.x5vmenu .x5sp>.tb.dd{flex:none!important;width:22px!important;padding:0!important;justify-content:center!important}
+.x5gpop.x5vmenu .tb>.chv{position:static!important;margin:0 0 0 auto!important}
+.x5gpop.x5vmenu .x5r2.r3>.x5row{flex-direction:column!important}
+.x5gpop.x5vmenu .tb.dd{font-size:0!important}.x5gpop.x5vmenu .tb>.chv{order:9}
+/* very small windows (below the original's 760 captures): tighter group buttons so Classic still fits without "…" */
+.tools.x5n4:not(.simple) .x5ribs .rpane>.grp.x5kc{margin-left:2px!important;padding-left:0!important;padding-right:0!important}
+.tools.x5n4:not(.simple) .x5ribs .x5gb{min-width:30px!important;padding:6px 3px 0!important}
+.tools.x5n4:not(.simple) .x5ribs .rpane>.grp{padding-left:2px!important;padding-right:2px!important}
+@media (max-width:460px){:root #modeB{display:inline-flex!important}:root #modeB .rbl{display:none!important}}
+.tools .x5ribs .x5gpop.x5vmenu.x5vmenu.x5vmenu.x5vmenu :is(.tb,.x5sp,.ib){height:28px!important;min-height:0!important;max-height:28px!important;margin:0!important;top:auto!important;left:auto!important;transform:none!important}
+.tools .x5ribs .x5gpop.x5vmenu.x5vmenu.x5vmenu.x5vmenu .x5sp>.tb:not(.dd){flex-direction:row!important;align-items:center!important}
+/* QA r5: split arrows in a collapsed-group menu sit on the row's centre line; group buttons are as wide as their caption */
+.tools .x5ribs .x5gpop.x5vmenu.x5vmenu.x5vmenu.x5vmenu .x5sp>.tb.dd{align-items:center!important;padding:0!important}
+.tools:not(.simple) .x5ribs .x5kc>.x5gb{width:auto!important;flex:none!important}
+.tools:not(.simple) .x5ribs .x5kc>.x5gb>.lb{width:auto!important}
+/* QA r5: narrow title bar: the search box is a magnifier button that opens over the title bar while focused */
+.top.x5srch #cmdWrap{padding:0!important;justify-content:center;overflow:hidden;min-width:0!important}
+.top.x5srch #cmdWrap>svg{display:block!important;position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none}
+.top.x5srch #cmdWrap #cmdIn{position:absolute;inset:0;width:100%;opacity:0;padding:0 8px 0 30px;cursor:pointer}
+.top.x5srch #cmdWrap:focus-within{left:8px!important;width:calc(100vw - 16px)!important;z-index:40;background:var(--bg);overflow:visible}
+.top.x5srch #cmdWrap:focus-within #cmdIn{opacity:1;cursor:text}

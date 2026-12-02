@@ -1,0 +1,272 @@
+<div class="top gut" id="top">
+  <div class="logo" aria-hidden="true">⊞</div>
+  {{id:docname}}
+  <span id="saveIco" title="Saved on this computer" aria-label="Saved on this computer"><svg viewBox="0 0 24 24"><use href="#i-cloud"/></svg></span>
+  <span id="savest"></span>
+  <div class="sp"></div>
+  <div id="cmdWrap"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="cmdIn" placeholder="Search for tools, help, and more (Option + Q)" aria-label="Search for tools, help, and more (Option + Q)" title="Search for commands, or ask Claude to do something" autocomplete="off" spellcheck="false"></div>
+  <div class="sp"></div>
+  <span id="act"></span>
+  <button class="ib" id="setB" title="Settings"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></button>
+</div>
+
+<div class="rtabs gut" id="rtabs">
+  <div class="rtl" role="tablist">
+    <button class="rtab" data-tab="file" role="tab">File</button>
+    <button class="rtab on" data-tab="home" role="tab">Home</button>
+    <button class="rtab" data-tab="insert" role="tab">Insert</button>
+    <button class="rtab" data-tab="share" role="tab">Share</button>
+    <button class="rtab" data-tab="layout" role="tab">Page Layout</button>
+    <button class="rtab" data-tab="formulas" role="tab">Formulas</button>
+    <button class="rtab" data-tab="data" role="tab">Data</button>
+    <button class="rtab" data-tab="review" role="tab">Review</button>
+    <button class="rtab" data-tab="view" role="tab">View</button>
+    <button class="rtab" data-tab="help" role="tab">Help</button>
+    <button class="rtab" data-tab="draw" role="tab">Draw</button>
+  </div>
+  <button class="btn rb" id="cmtB" title="Comments: notes on this sheet"><svg viewBox="0 0 24 24"><use href="#i-cmt"/></svg><span class="rbl">Comments</span></button>
+  <button class="btn rb" id="modeB" title="Editing or Viewing"><svg viewBox="0 0 24 24"><use href="#i-pen"/></svg><span class="rbl" id="modeL">Editing</span><svg class="chv" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button>
+  <button class="btn rb pri" id="shareB" title="Share: download a copy of this workbook"><svg viewBox="0 0 24 24"><use href="#i-share"/></svg><span class="rbl">Share</span><svg class="chv" viewBox="0 0 24 24"><use href="#i-chev"/></svg></button>
+  <button class="btn on rb" id="aiB" title="Ask Claude (⌘K)"><span class="ai-b">✦</span><span class="rbl">Ask Claude</span></button>
+</div>
+
+<div class="tools gut simple" id="tools">
+<div class="ribs" id="ribs">
+  <!-- Home -->
+  <div class="rpane" data-tab="home">
+    <div class="grp"><div class="gc">
+      <div class="rg"><div class="rr">{{id:undoB}}<button class="ib dd" data-cmd="undoMenu" title="Undo history">▾</button></div><div class="rr only-c">{{id:redoB}}</div></div>
+    </div><div class="gl">Undo</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big only-c" data-cmd="paste" title="Paste (⌘V)"><svg viewBox="0 0 24 24"><use href="#i-paste"/></svg><span>Paste</span></button>
+      <button class="tb only-s" data-cmd="clipMenu" title="Clipboard: paste, cut, copy and Paste Special"><svg viewBox="0 0 24 24"><use href="#i-paste"/></svg>▾</button>
+      <div class="rg">
+        <div class="rr only-c"><button class="tb" data-cmd="cut" title="Cut (⌘X)"><svg viewBox="0 0 24 24"><use href="#i-cut"/></svg><span class="lo">Cut</span></button><button class="ib dd" data-cmd="pasteMenu" title="Paste options and Paste Special">▾</button></div>
+        <div class="rr only-c"><button class="tb" data-cmd="copy" title="Copy (⌘C)"><svg viewBox="0 0 24 24"><use href="#i-copy"/></svg><span class="lo">Copy</span></button></div>
+        <div class="rr">{{id:painterB}}</div>
+      </div>
+    </div><div class="gl">Clipboard</div></div>
+    <div class="grp"><div class="gc"><div class="rg">
+      <div class="rr">{{id:fontSel}}{{id:sizeSel}}<button class="ib" data-cmd="fontGrow" title="Increase Font Size"><span style="font-size:14px;font-weight:600">A<sup style="font-size:8px">▲</sup></span></button><button class="ib" data-cmd="fontShrink" title="Decrease Font Size"><span style="font-size:11.5px;font-weight:600">A<sup style="font-size:8px">▼</sup></span></button></div>
+      <div class="rr">{{st:b}}{{st:i}}{{st:u}}{{st:st}}<button class="ib" data-cmd="doubleUnderline" title="Double Underline"><span style="font-size:14px;text-decoration:underline double">D</span></button>{{id:bordB}}{{id:bgB}}{{id:fgB}}<button class="ib dl" data-cmd="moreFont" title="More Font Styles: the Font tab of Format Cells">⤡</button></div>
+    </div></div><div class="gl">Font</div></div>
+    <div class="grp"><div class="gc"><div class="rg">
+      <div class="rr"><button class="tb only-s" data-cmd="alignMenu" title="Alignment"><svg viewBox="0 0 24 24"><use href="#i-align"/></svg>▾</button><span class="only-c">{{id:vaB}}</span>{{id:wrapB}}</div>
+      <div class="rr"><span class="only-c">{{al:left}}{{al:center}}{{al:right}}</span>{{id:mergeB}}<button class="ib dd" data-cmd="mergeMenu" title="Merge options">▾</button></div>
+    </div></div><div class="gl">Alignment</div></div>
+    <div class="grp"><div class="gc"><div class="rg">
+      <div class="rr">{{id:nfSel}}</div>
+      <div class="rr"><button class="ib" data-cmd="fmtAccounting" title="Accounting Number Format"><b>$</b></button><button class="ib only-c" data-cmd="fmtPercent" title="Percent Style (⌘⇧%)"><b>%</b></button><button class="ib only-c" data-cmd="fmtComma" title="Comma Style"><b style="font-size:15px;line-height:1">,</b></button>{{id:decDown}}{{id:decUp}}</div>
+    </div></div><div class="gl" data-no-i18n data-zh="数字">Number</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big ic" data-panel="rules" title="Conditional Formatting: highlight rules, color scales, data bars, icon sets"><svg viewBox="0 0 24 24"><use href="#i-cf"/></svg><span>Conditional Formatting</span></button>
+      <button class="tb big ic" data-cmd="cellStyles" title="Cell Styles"><svg viewBox="0 0 24 24"><use href="#i-styles"/></svg><span>Cell Styles</span></button>
+      <button class="tb big ic" data-cmd="formatAsTable" title="Format as Table (⌘T)"><svg viewBox="0 0 24 24"><use href="#i-table"/></svg><span>Format as Table</span></button>
+    </div><div class="gl">Styles</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big ic" data-cmd="insertMenu" title="Insert cells, rows, columns or a sheet"><svg viewBox="0 0 24 24"><use href="#i-insc"/></svg><span>Insert ▾</span></button>
+      <button class="tb big ic" data-cmd="deleteMenu" title="Delete cells, rows, columns or the sheet"><svg viewBox="0 0 24 24"><use href="#i-delc"/></svg><span>Delete ▾</span></button>
+      <button class="tb big ic" data-cmd="formatMenu" title="Row height, column width, hide and unhide, sheet, Format Cells"><svg viewBox="0 0 24 24"><use href="#i-fmtc"/></svg><span>Format ▾</span></button>
+    </div><div class="gl">Cells</div></div>
+    <div class="grp"><div class="gc"><div class="rg">
+      <div class="rr">{{id:sumB}}<button class="ib dd" data-cmd="autoSumMenu" title="AutoSum options">▾</button><button class="tb" data-cmd="fillMenu" title="Fill down, right, up, left or a series">Fill ▾</button><button class="tb" data-cmd="clearMenu" title="Clear all, formats, contents, notes or links"><svg viewBox="0 0 24 24"><use href="#i-eraser"/></svg><span class="lo">Clear</span> ▾</button></div>
+      <div class="rr"><button class="tb" data-cmd="sortFilterMenu" title="Sort and filter"><svg viewBox="0 0 24 24"><use href="#i-sort"/></svg><span class="lo">Sort &amp; Filter</span> ▾</button><button class="tb" data-cmd="findMenu" title="Find, Replace and Go To"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><span class="lo">Find &amp; Select</span> ▾</button></div>
+    </div></div><div class="gl">Editing</div></div>
+    <div class="grp" data-ai><div class="gc">
+      <button class="tb big" data-cmd="askClaude" title="Ask Claude (⌘K): tell Claude what to do with this workbook"><span class="ai-b gi">✦</span><span>Ask Claude</span></button>
+      <button class="tb big" data-cmd="analyze" title="Claude summarizes this sheet and points out what stands out"><span class="ai-b gi">✦</span><span>Analyze Data</span></button>
+    </div><div class="gl">Claude</div></div>
+  </div>
+  <!-- Insert -->
+  <div class="rpane" data-tab="insert" hidden>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-panel="pivot" title="Insert a PivotTable"><svg viewBox="0 0 24 24"><use href="#i-pivot"/></svg><span>PivotTable</span></button>
+      <button class="tb big" data-cmd="formatAsTable" title="Table (⌘T)"><svg viewBox="0 0 24 24"><use href="#i-table"/></svg><span>Table</span></button>
+    </div><div class="gl">Tables</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="picture" title="Insert a picture from this computer"><svg viewBox="0 0 24 24"><use href="#i-pic"/></svg><span>Pictures</span></button>
+    </div><div class="gl">Illustrations</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-panel="chart" title="Recommended Charts: all chart types and options: combo, stacked, waterfall, funnel, trendlines"><svg viewBox="0 0 24 24"><use href="#i-col"/></svg><span>Recommended Charts</span></button>
+      <div class="rg">
+        <div class="rr"><button class="tb" data-cmd="chartColumn" title="Insert a column chart from the selection"><svg viewBox="0 0 24 24"><use href="#i-col"/></svg><span class="lo">Column</span></button><button class="tb" data-cmd="chartLine" title="Insert a line chart from the selection"><svg viewBox="0 0 24 24"><use href="#i-line"/></svg><span class="lo">Line</span></button><button class="tb" data-cmd="chartScatter" title="Insert a scatter chart from the selection"><svg viewBox="0 0 24 24"><use href="#i-scatter"/></svg><span class="lo">Scatter</span></button></div>
+        <div class="rr"><button class="tb" data-cmd="chartPie" title="Insert a pie chart from the selection"><svg viewBox="0 0 24 24"><use href="#i-pie"/></svg><span class="lo">Pie</span></button><button class="tb" data-cmd="chartBar" title="Insert a bar chart from the selection"><svg viewBox="0 0 24 24"><use href="#i-bar"/></svg><span class="lo">Bar</span></button><button class="tb" data-cmd="chartArea" title="Insert an area chart from the selection"><svg viewBox="0 0 24 24"><use href="#i-area"/></svg><span class="lo">Area</span></button></div>
+      </div>
+      <button class="tb big" data-cmd="sparklines" title="Sparklines: tiny charts inside cells"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg><span>Sparklines</span></button>
+    </div><div class="gl">Charts</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="slicer" title="Insert a slicer or a timeline"><svg viewBox="0 0 24 24"><use href="#i-slicer"/></svg><span>Slicer</span></button>
+    </div><div class="gl">Filters</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="link" title="Insert or edit a link"><svg viewBox="0 0 24 24"><use href="#i-link"/></svg><span>Link</span></button>
+    </div><div class="gl">Links</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="newNote" title="New Comment: a note on the active cell (⇧F2)"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span>New Comment</span></button>
+    </div><div class="gl">Comments</div></div>
+    <div class="grp" data-ai><div class="gc">
+      <button class="tb big" data-cmd="chartAI" title="Describe a chart or PivotTable and Claude builds it"><span class="ai-b gi">✦</span><span>Chart from a question</span></button>
+    </div><div class="gl">Claude</div></div>
+  </div>
+  <!-- Share -->
+  <div class="rpane" data-tab="share" hidden>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="shareMenu" title="Share: download a copy as .xlsx, .csv or .pdf. Workbooks stay on this computer, so there is no online sharing."><svg viewBox="0 0 24 24"><use href="#i-share"/></svg><span>Share ▾</span></button>
+      <button class="tb big" data-cmd="copyLink" title="Copy a reference to the selected cells"><svg viewBox="0 0 24 24"><use href="#i-link"/></svg><span>Copy Link</span></button>
+      <button class="tb big" data-cmd="linkSheet" title="Copy a link formula that jumps to this sheet"><svg viewBox="0 0 24 24"><use href="#i-wbl"/></svg><span>Link to this Sheet</span></button>
+    </div><div class="gl">Share</div></div>
+  </div>
+  <!-- Page Layout -->
+  <div class="rpane" data-tab="layout" hidden>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="pageSetup" title="Page Setup: paper, orientation, scaling and margins for Save as PDF"><svg viewBox="0 0 24 24"><use href="#i-size"/></svg><span>Page Setup</span></button>
+      <button class="tb big" data-cmd="printArea" title="Print only the selected cells"><svg viewBox="0 0 24 24"><use href="#i-table"/></svg><span>Print Area</span></button>
+      <button class="tb big" data-cmd="orientMenu" title="Page orientation for Save as PDF"><svg viewBox="0 0 24 24"><use href="#i-orient"/></svg><span>Orientation ▾</span></button>
+      <button class="tb big" data-cmd="sizeMenu" title="Paper size for Save as PDF"><svg viewBox="0 0 24 24"><use href="#i-size"/></svg><span>Size ▾</span></button>
+      <button class="tb big" data-cmd="scaleMenu" title="Scale to fit"><svg viewBox="0 0 24 24"><use href="#i-zoom"/></svg><span>Scale to Fit ▾</span></button>
+    </div><div class="gl">Page Setup</div></div>
+    <div class="grp"><div class="gc"><div class="rg">
+      <div class="rr"><label class="rck"><input type="checkbox" id="lyGrid" checked> Gridlines: View</label></div>
+      <div class="rr"><label class="rck"><input type="checkbox" id="lyGridP"> Gridlines: Print</label></div>
+    </div></div><div class="gl">Sheet Options</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="savePdf" title="Print: save the sheet as a PDF"><svg viewBox="0 0 24 24"><use href="#i-pdf"/></svg><span>Print to PDF</span></button>
+    </div><div class="gl">Print</div></div>
+  </div>
+  <!-- Formulas -->
+  <div class="rpane" data-tab="formulas" hidden>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="insertFunction" title="Insert Function (⇧F3)"><svg viewBox="0 0 24 24"><use href="#i-fx"/></svg><span>Insert Function</span></button>
+      <button class="tb big" data-cmd="autoSumMenu" title="AutoSum (Alt+=)"><span class="gi" style="font-weight:600">Σ</span><span>AutoSum ▾</span></button>
+      <div class="rg">
+        <div class="rr"><button class="tb" data-cmd="fnFinancial">Financial ▾</button><button class="tb" data-cmd="fnLogical">Logical ▾</button><button class="tb" data-cmd="fnText">Text ▾</button><button class="tb" data-cmd="fnDate">Date &amp; Time ▾</button></div>
+        <div class="rr"><button class="tb" data-cmd="fnLookup">Lookup &amp; Reference ▾</button><button class="tb" data-cmd="fnMath">Math &amp; Trig ▾</button><button class="tb" data-cmd="fnMore">More Functions ▾</button></div>
+      </div>
+    </div><div class="gl">Function Library</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="nameManager" title="Name Manager (⌘F3)"><svg viewBox="0 0 24 24"><use href="#i-names"/></svg><span>Name Manager</span></button>
+      <div class="rg">
+        <div class="rr"><button class="tb" data-cmd="defineName" title="Name the selected range">Define Name</button></div>
+        <div class="rr"><button class="tb" data-cmd="useInFormula" title="Insert a defined name into a formula">Use in Formula ▾</button></div>
+      </div>
+    </div><div class="gl">Defined Names</div></div>
+    <div class="grp"><div class="gc"><div class="rg">
+      <div class="rr"><button class="tb" id="showFB" data-cmd="showFormulas" title="Show formulas instead of results (⌃`)"><svg viewBox="0 0 24 24"><use href="#i-showf"/></svg>Show Formulas</button></div>
+      <div class="rr"><button class="tb" data-cmd="tracePrecedents" title="Select the cells this formula refers to (⌘[)"><svg viewBox="0 0 24 24"><use href="#i-trace"/></svg>Trace Precedents</button></div>
+    </div></div><div class="gl">Formula Auditing</div></div>
+    <div class="grp"><div class="gc">
+      <div class="rg">
+        <div class="rr"><button class="tb" data-cmd="calcNow" title="Calculate Workbook (F9)"><svg viewBox="0 0 24 24"><use href="#i-calc"/></svg>Calculate Workbook</button></div>
+        <div class="rr"><button class="tb" data-cmd="calcSheet" title="Calculate Sheet (⇧F9)"><svg viewBox="0 0 24 24"><use href="#i-calc"/></svg>Calculate Sheet</button></div>
+      </div>
+      <button class="tb big" data-cmd="calcOptions" title="Calculation Options"><svg viewBox="0 0 24 24"><use href="#i-calc"/></svg><span>Calculation Options ▾</span></button>
+    </div><div class="gl">Calculation</div></div>
+    <div class="grp" data-ai><div class="gc">
+      <button class="tb big" data-cmd="formulaAI" title="Describe what you need and Claude writes the formula and explains it"><span class="ai-b gi">✦</span><span>Formula from description</span></button>
+      <button class="tb big" data-cmd="explainFormula" title="Claude explains the formula in the active cell"><span class="ai-b gi">✦</span><span>Explain formula</span></button>
+    </div><div class="gl">Claude</div></div>
+  </div>
+  <!-- Data -->
+  <div class="rpane" data-tab="data" hidden>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="getDataMenu" title="Get data from a text, CSV or Excel file"><svg viewBox="0 0 24 24"><use href="#i-open"/></svg><span>Get Data ▾</span></button>
+      <button class="tb big" data-cmd="refreshMenu" title="Refresh all PivotTables"><svg viewBox="0 0 24 24"><use href="#i-refresh"/></svg><span>Refresh All ▾</span></button>
+      <div class="rg">
+        <div class="rr"><button class="tb" data-cmd="queries" title="Queries &amp; Connections in this workbook"><svg viewBox="0 0 24 24"><use href="#i-qc"/></svg>Queries &amp; Connections</button></div>
+        <div class="rr"><button class="tb" data-cmd="workbookLinks" title="Formulas that refer to other workbooks"><svg viewBox="0 0 24 24"><use href="#i-wbl"/></svg>Workbook Links</button></div>
+      </div>
+    </div><div class="gl">Queries &amp; Connections</div></div>
+    <div class="grp"><div class="gc">
+      <div class="rg">
+        <div class="rr"><button class="tb" data-cmd="sortAZ" title="Sort A to Z by the active column"><b class="az">A↓Z</b><span class="lo">Sort A to Z</span></button></div>
+        <div class="rr"><button class="tb" data-cmd="sortZA" title="Sort Z to A by the active column"><b class="az">Z↓A</b><span class="lo">Sort Z to A</span></button></div>
+      </div>
+      <button class="tb big" data-cmd="customSort" title="Sort by several columns"><svg viewBox="0 0 24 24"><use href="#i-sort"/></svg><span>Custom Sort</span></button>
+      {{id:filterB:big}}
+    </div><div class="gl">Sort &amp; Filter</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-panel="valid" title="Data Validation: dropdown lists and input rules"><svg viewBox="0 0 24 24"><use href="#i-valid"/></svg><span>Data Validation</span></button>
+      <div class="rg">
+        <div class="rr"><button class="tb" data-cmd="textToColumns" title="Split one column of text into several"><svg viewBox="0 0 24 24"><use href="#i-ttc"/></svg>Text to Columns</button><button class="tb" data-cmd="flashFill" title="Flash Fill (⌘E)"><svg viewBox="0 0 24 24"><use href="#i-flash"/></svg>Flash Fill</button></div>
+        <div class="rr"><button class="tb" data-cmd="removeDuplicates" title="Remove duplicate rows"><svg viewBox="0 0 24 24"><use href="#i-dups"/></svg>Remove Duplicates</button></div>
+      </div>
+    </div><div class="gl">Data Tools</div></div>
+    <div class="grp"><div class="gc"><div class="rg">
+      <div class="rr"><button class="tb" data-cmd="groupMenu" title="Group rows or columns (⌥⇧→)"><svg viewBox="0 0 24 24"><use href="#i-group"/></svg>Group ▾</button><button class="tb" data-cmd="ungroupMenu" title="Ungroup rows or columns (⌥⇧←)">Ungroup ▾</button></div>
+      <div class="rr"><button class="tb" data-cmd="moreData" title="More options: Subtotal, Clear filters, Clean Data">⋯ <span class="lo">More Options</span></button></div>
+    </div></div><div class="gl">Outline</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-panel="clean" title="Clean and fix data"><svg viewBox="0 0 24 24"><use href="#i-valid"/></svg><span>Clean Data</span></button>
+      <button class="tb big" data-panel="fill" data-ai title="Fill a column with Claude, row by row: classify, extract, translate, summarize"><span class="ai-b gi">✦</span><span>AI Column</span></button>
+    </div><div class="gl">Clean</div></div>
+  </div>
+  <!-- Review -->
+  <div class="rpane" data-tab="review" hidden>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="commentsMenu" title="Comments: new, delete, previous and next"><svg viewBox="0 0 24 24"><use href="#i-cmt"/></svg><span>Comments ▾</span></button>
+      <button class="tb big" data-cmd="notesMenu" title="Notes: new note, show all notes"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span>Notes ▾</span></button>
+    </div><div class="gl">Comments</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-panel="history" title="Changes &amp; History: version history kept on this computer"><svg viewBox="0 0 24 24"><use href="#i-history"/></svg><span>Changes &amp; History</span></button>
+    </div><div class="gl">Changes</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="spellStats" title="Spelling &amp; Statistics: spell check with Claude (F7) and Workbook Statistics"><svg viewBox="0 0 24 24"><use href="#i-abc"/></svg><span>Spelling &amp; Statistics ▾</span></button>
+      <button class="tb big" data-cmd="accessibility" data-ai title="Claude checks this sheet for accessibility problems"><svg viewBox="0 0 24 24"><use href="#i-acc"/></svg><span>Accessibility</span></button>
+      <button class="tb big" data-cmd="translate" data-ai title="Translate a column with Claude"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg><span>Translate</span></button>
+    </div><div class="gl">Proofing</div></div>
+  </div>
+  <!-- View -->
+  <div class="rpane" data-tab="view" hidden>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="zoom100" title="Zoom to 100%"><span class="gi" style="font-size:12px;font-weight:600">100</span><span>Zoom to 100%</span></button>
+      <button class="tb big" data-cmd="zoomMenu" title="Zoom"><svg viewBox="0 0 24 24"><use href="#i-zoom"/></svg><span>Zoom ▾</span></button>
+      <button class="tb big" data-cmd="zoomSel" title="Zoom so the selected cells fill the window"><svg viewBox="0 0 24 24"><use href="#i-zoom"/></svg><span>Zoom to Selection</span></button>
+    </div><div class="gl">Zoom</div></div>
+    <div class="grp"><div class="gc">
+      {{id:freezeB:big}}
+      <button class="tb big" data-cmd="fullScreen" title="Full Screen: hide the ribbon and bars (Esc to leave)"><svg viewBox="0 0 24 24"><use href="#i-full"/></svg><span>Full Screen</span></button>
+      <button class="tb big" data-cmd="navigation" title="Navigation: jump to a sheet, a named range or a chart"><svg viewBox="0 0 24 24"><use href="#i-nav"/></svg><span>Navigation</span></button>
+    </div><div class="gl">Window</div></div>
+    <div class="grp"><div class="gc"><div class="rg">
+      <div class="rr"><label class="rck"><input type="checkbox" id="vwGrid" checked> Gridlines</label></div>
+      <div class="rr"><label class="rck"><input type="checkbox" id="vwFbar" checked> Formula Bar</label></div>
+    </div>
+    <div class="rg">
+      <div class="rr"><button class="tb" data-cmd="hideMenu" title="Hide rows or columns">Hide ▾</button><button class="tb" data-cmd="unhideAll" title="Unhide every row and column">Unhide</button></div>
+      <div class="rr"><button class="tb" data-cmd="showFormulas" title="Show formulas instead of results (⌃`)"><svg viewBox="0 0 24 24"><use href="#i-showf"/></svg>Show Formulas</button></div>
+    </div></div><div class="gl" data-no-i18n data-zh="显示">Show</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="togglePane" title="Show or hide the side pane"><svg viewBox="0 0 24 24"><use href="#i-pane"/></svg><span>Side Pane</span></button>
+    </div><div class="gl">Panes</div></div>
+  </div>
+  <!-- Help -->
+  <div class="rpane" data-tab="help" hidden>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="help" title="Help for this app"><svg viewBox="0 0 24 24"><use href="#i-help"/></svg><span>Help</span></button>
+      <button class="tb big" data-cmd="shortcuts" title="Keyboard Shortcuts"><svg viewBox="0 0 24 24"><use href="#i-kbd"/></svg><span>Keyboard Shortcuts</span></button>
+      <button class="tb big" data-cmd="fnList" title="Function List: every function this app calculates"><svg viewBox="0 0 24 24"><use href="#i-fx"/></svg><span>Function List</span></button>
+      <button class="tb big" data-cmd="whatsNew" title="What's New in this app"><svg viewBox="0 0 24 24"><use href="#i-new2"/></svg><span>What's New</span></button>
+    </div><div class="gl">Help</div></div>
+    <div class="grp" data-ai><div class="gc">
+      <button class="tb big" data-cmd="askHelp" title="Ask Claude how to do something in this app"><span class="ai-b gi">✦</span><span>Ask Claude for help</span></button>
+    </div><div class="gl">Claude</div></div>
+  </div>
+  <!-- Draw -->
+  <div class="rpane" data-tab="draw" hidden>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="drawSelect" data-tool="select" title="Select: stop drawing and work with cells"><svg viewBox="0 0 24 24"><use href="#i-select"/></svg><span>Select</span></button>
+      <button class="tb big" data-cmd="drawEraser" data-tool="eraser" title="Eraser: remove a stroke by touching it"><svg viewBox="0 0 24 24"><use href="#i-eraser"/></svg><span>Eraser</span></button>
+      <button class="tb big" data-cmd="drawPen" data-tool="pen" title="Pen (black)"><svg viewBox="0 0 24 24"><use href="#i-pen"/></svg><span>Pen</span></button>
+      <button class="tb big" data-cmd="drawPenRed" data-tool="penr" title="Pen (red)"><svg viewBox="0 0 24 24" style="color:#d13438"><use href="#i-pen"/></svg><span>Pen</span></button>
+      <button class="tb big" data-cmd="drawHighlighter" data-tool="hl" title="Highlighter (yellow)"><svg viewBox="0 0 24 24" style="color:#c8a400"><use href="#i-hl"/></svg><span>Highlighter</span></button>
+    </div><div class="gl">Tools</div></div>
+    <div class="grp"><div class="gc">
+      <button class="tb big" data-cmd="drawClear" title="Remove every drawing on this sheet"><svg viewBox="0 0 24 24"><use href="#i-delc"/></svg><span>Clear Drawings</span></button>
+    </div><div class="gl">Edit</div></div>
+    <div class="grp" data-ai><div class="gc">
+      <button class="tb big" data-cmd="actionPen" title="Action Pen: tell Claude what to change instead of writing it by hand"><span class="ai-b gi">✦</span><span>Action Pen</span></button>
+    </div><div class="gl">Claude</div></div>
+  </div>
+</div>
+<button class="ib" id="ribMore" title="More commands" hidden>⋯</button>
+<button class="ib" id="ribOpt" title="Ribbon display options"><svg viewBox="0 0 24 24"><use href="#i-chev"/></svg></button>
+</div>
