@@ -278,5 +278,7 @@ exec((H / "r2_patch.py").read_text())  # QA r2
 exec((H.parent / "x5" / "patch_x5.py").read_text())
 exec((H.parent / "x5" / "patch_x5k.py").read_text())  # layer x5k round 2: grid geometry as Excel for the web
 exec((H / "ex1_patch.py").read_text())  # file exchange with real Excel, 2026-12-02
+exec((H / "ask_attach_patch.py").read_text())  # attach files to Ask Claude, 2026-12-03
+exec((H / "copy_prompt_patch.py").read_text())  # shared copy: Claude is off, offer "Make your own copy first", 2026-12-03
 APP.write_text(s)
 print("written", len(s))

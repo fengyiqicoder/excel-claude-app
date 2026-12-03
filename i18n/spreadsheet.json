@@ -123,7 +123,6 @@
 "All data rows": "所有数据行",
 "Selected rows only": "仅所选行",
 "Visible rows (respects filter)": "可见行（按筛选结果）",
-"Use a stronger model (slower)": "使用更强的模型（较慢）",
 "Preview 5 rows": "预览 5 行",
 "Run on all rows": "对所有行运行",
 "Stop": "停止",
@@ -237,7 +236,7 @@
 "Style": "样式",
 "Add rule": "添加规则",
 "Cancel editing": "取消编辑",
-"Ask Claude": "询问 Claude",
+"Ask Claude": "问 Claude",
 "e.g. highlight overdue invoices in red": "例如：把逾期的发票标成红色",
 "Rules on this sheet": "本工作表中的规则",
 "Rules higher in the list win. Click a rule to edit it.": "列表中靠上的规则优先。点击规则可以编辑。",
@@ -1667,8 +1666,8 @@
 "Gradient Fill": "渐变填充",
 "Solid Fill": "实心填充",
 "Share: save a copy of this workbook on this computer": "共享：把此工作簿的副本保存到这台电脑",
-"Ask Claude (⌘⇧Y)": "询问 Claude (⌘⇧Y)",
-"Ask Claude (Ctrl+Shift+Y)": "询问 Claude (Ctrl+Shift+Y)",
+"Ask Claude (⌘⇧Y)": "问 Claude (⌘⇧Y)",
+"Ask Claude (Ctrl+Shift+Y)": "问 Claude (Ctrl+Shift+Y)",
 "Excel AI Alt, click to open the start page": "Excel AI 替代，单击以打开开始页",
 "Name Box": "名称框",
 "Customize Status Bar": "自定义状态栏",
@@ -1688,7 +1687,28 @@
 "Long Date": "长日期",
 "More Number Formats...": "其他数字格式...",
 "You're offline. Check your internet connection and try again.": "你已离线。请检查网络连接后重试。",
-"Zoom: Show More Options": "缩放：显示更多选项"
+"Zoom: Show More Options": "缩放：显示更多选项",
+"Attach files": "添加文件",
+"Drop files for Claude to read": "松开，把文件交给 Claude 读",
+"Text, PDF, Word, Excel, PowerPoint and images": "文本、PDF、Word、Excel、PowerPoint 和图片",
+"Reading…": "正在读取…",
+"Loading the reader…": "正在加载读取器…",
+"1 page": "1 页",
+"Not included: no room left in this question": "未包含：这个问题已经没有空间了",
+"Claude can't see images here": "这里 Claude 看不到图片",
+"Scanned PDF with no text, and Claude can't see images here": "扫描版 PDF，没有文字，这里 Claude 也看不到图片",
+"Can't read this type of file. Claude can read text and code, PDF, Word (.docx), Excel (.xlsx, .xls), PowerPoint (.pptx) and images.": "读不了这种文件。可以读：文本和代码、PDF、Word (.docx)、Excel (.xlsx、.xls)、PowerPoint (.pptx) 和图片。",
+"Password-protected. Remove the password and attach it again.": "文件有密码保护。去掉密码后再添加。",
+"Couldn't read this file. It may be damaged.": "读不了这个文件，可能已损坏。",
+"Couldn't read this image.": "读不了这张图片。",
+"No text in this file.": "这个文件里没有文字。",
+"This file isn't text and can't be read.": "这个文件不是文本，读不了。",
+"Summarize the attached files.": "总结附加的文件。",
+"Wait until the files are read.": "请等文件读完。",
+"Claude can't see images here. Remove the images and ask again.": "这里 Claude 看不到图片。去掉图片后再问一次。",
+"Claude couldn't use one of the images. Remove it or try a different file.": "Claude 用不了其中一张图片。去掉它或换一个文件。",
+"Ask Claude about this selection": "就所选内容问 Claude",
+"Explain this formula": "解释这个公式"
 },
 "patterns": [
 [
@@ -2502,7 +2522,19 @@
 [
 "\\+ (\\d+) more",
 "还有 $1 项"
+],
+[
+"Fix the error in ([A-Z]+\\d+)",
+"修复 $1 中的错误"
+],
+[
+"Explain ([A-Z]+\\d+)",
+"解释 $1"
+],
+[
+"Analyze (.+)",
+"分析 $1"
 ]
 ],
-"skip": "#tabs .tab,#recent .nm,.chart .ch span,.slicer .sh span,.slicer .sb,#tip,#ac,#ifL,.msg.user,.msg.ai>div:not([class]),.fcard .val,.fcard .f,#cleanOut td,#fillOutBox td,#fillOutBox th+th,#nmList b,.oplog li,#cmdPop .q,#fcSample"
+"skip": "#tabs .tab,#recent .nm,.chart .ch span,.slicer .sh span,.slicer .sb,#tip,#ac,#ifL,.msg.user,.msg.ai>div:not([class]),.fcard .val,.fcard .f,#cleanOut td,#fillOutBox td,#fillOutBox th+th,#nmList b,.oplog li,#cmdPop .q,#fcSample,.aa-name,.aa-sent"
 }

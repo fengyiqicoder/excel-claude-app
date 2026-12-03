@@ -187,6 +187,15 @@ body.x5eye #scroller{cursor:copy}
 .x5hero{border-radius:12px;padding:22px 24px;background:linear-gradient(120deg,#E8F5EE,#F6FBF8);color:#1b1f26;display:flex;flex-direction:column;gap:12px}
 .x5hero h1{margin:0;font-size:26px}.x5herob{display:flex;gap:10px;flex-wrap:wrap}.x5big{height:38px;padding:0 18px;font-size:14px}
 #x5start h2{font-size:17px;margin:10px 0 0}
+/* start page contrast (owner report 2026-12-03): the hero band is light-green in light and a dark-green tint in dark; its text and both
+   buttons follow it (the secondary button used to inherit the hero's near-black text on the dark-theme button surface); hints and
+   placeholders reach 4.5:1; the green primary uses Excel's darker green under white text in dark */
+.x5hero .btn:not(.pri){color:var(--fg)}
+.x5hero .x5hint{color:#4b5563}
+#x5start .x5hint{color:#5c6370}
+#x5start .inp::placeholder,#vhName::placeholder{color:#5c6370;opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .x5hero{background:linear-gradient(120deg,#173a2b,#1c2723);color:var(--fg)}:root:not([data-theme="light"]) .x5hero .x5hint,:root:not([data-theme="light"]) #x5start .x5hint,:root:not([data-theme="light"]) #x5start .inp::placeholder,:root:not([data-theme="light"]) #vhName::placeholder{color:#a9b0bb}:root:not([data-theme="light"]) #x5start .btn.pri,:root:not([data-theme="light"]) #x5start .x5chipb.on{background:#107c41;border-color:#107c41;color:#fff}}
+:root[data-theme="dark"] .x5hero{background:linear-gradient(120deg,#173a2b,#1c2723);color:var(--fg)}:root[data-theme="dark"] .x5hero .x5hint,:root[data-theme="dark"] #x5start .x5hint,:root[data-theme="dark"] #x5start .inp::placeholder,:root[data-theme="dark"] #vhName::placeholder{color:#a9b0bb}:root[data-theme="dark"] #x5start .btn.pri,:root[data-theme="dark"] #x5start .x5chipb.on{background:#107c41;border-color:#107c41;color:#fff}
 .x5chips2{display:flex;gap:6px;flex-wrap:wrap;flex:1}
 .x5carousel{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;position:relative;scroll-snap-type:x mandatory}
 .x5tpl{flex:none;width:168px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);padding:10px;cursor:pointer;font:inherit;font-size:12.5px;scroll-snap-align:start}
